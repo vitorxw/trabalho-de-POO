@@ -48,7 +48,7 @@ public class Testes {
                 verificar(m.executar(tello, new RelatorioMissao()), "missão por UDP");
             }
         }
-        verificar(recebidos.equals(List.of("command", "battery?", "takeoff", "forward 100", "cw 90", "forward 60",
+        verificar(recebidos.equals(java.util.Arrays.asList("command", "battery?", "takeoff", "forward 100", "cw 90", "forward 60",
                 "cw 90", "forward 100", "cw 90", "forward 60", "cw 90", "land")), "comandos do SDK na ordem");
     }
 }

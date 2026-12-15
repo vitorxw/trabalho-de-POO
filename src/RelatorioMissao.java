@@ -1,3 +1,4 @@
+import java.util.Collections;
 import java.io.IOException;
 import java.nio.file.*;
 import java.time.LocalDateTime;
@@ -16,7 +17,7 @@ public class RelatorioMissao {
         System.out.println(linha);
     }
 
-    public List<String> getLinhas() { return List.copyOf(linhas); }
+    public List<String> getLinhas() { return Collections.unmodifiableList(new ArrayList<>(linhas)); }
 
     public void salvar(Path arquivo) throws IOException {
         List<String> saida = new ArrayList<>();

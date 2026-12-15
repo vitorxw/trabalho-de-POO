@@ -197,6 +197,7 @@ public class FalhaComunicacaoException extends FalhaDroneException {
 Conhece o percurso, valida as medidas e executa a lista de ações chamando acao.executar, sem if ou switch para identificar a classe. O construtor é privado e a lista é imutável.
 
 ```java
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -204,7 +205,7 @@ public class Missao {
     public static final int BATERIA_MINIMA = 30;
     private final List<AcaoDeVoo> acoes;
 
-    private Missao(List<AcaoDeVoo> acoes) { this.acoes = List.copyOf(acoes); }
+    private Missao(List<AcaoDeVoo> acoes) { this.acoes = Collections.unmodifiableList(new ArrayList<>(acoes)); }
 
     public static Missao retangulo(int comprimento, int largura, int maximo) {
         validar("comprimento", comprimento, maximo);
@@ -274,6 +275,7 @@ public class Missao {
 Guarda o histórico com horário, ação, parâmetro e resultado, mostra na tela e salva em arquivo de texto separado por ponto e vírgula.
 
 ```java
+import java.util.Collections;
 import java.io.IOException;
 import java.nio.file.*;
 import java.time.LocalDateTime;
@@ -292,7 +294,7 @@ public class RelatorioMissao {
         System.out.println(linha);
     }
 
-    public List<String> getLinhas() { return List.copyOf(linhas); }
+    public List<String> getLinhas() { return Collections.unmodifiableList(new ArrayList<>(linhas)); }
 
     public void salvar(Path arquivo) throws IOException {
         List<String> saida = new ArrayList<>();
@@ -441,6 +443,7 @@ public class DroneTello implements Drone, AutoCloseable {
 Ponto de entrada. Escolhe o modo uma única vez, faz todas as perguntas antes do voo e pede confirmação antes de decolar.
 
 ```java
+import java.nio.file.Paths;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Scanner;
@@ -473,8 +476,8 @@ public class Main {
         } catch (IllegalArgumentException e) {
             relatorio.registrar("Validacao", "-", "RECUSADA: " + e.getMessage());
         } finally {
-            if (drone instanceof DroneTello tello) tello.close();
-            relatorio.salvar(Path.of("relatorio_" + System.currentTimeMillis() + ".csv"));
+            if (drone instanceof DroneTello) ((DroneTello) drone).close();
+            relatorio.salvar(Paths.get("relatorio_" + System.currentTimeMillis() + ".csv"));
         }
     }
 
@@ -542,7 +545,7 @@ public class Testes {
                 verificar(m.executar(tello, new RelatorioMissao()), "missão por UDP");
             }
         }
-        verificar(recebidos.equals(List.of("command", "battery?", "takeoff", "forward 100", "cw 90", "forward 60",
+        verificar(recebidos.equals(java.util.Arrays.asList("command", "battery?", "takeoff", "forward 100", "cw 90", "forward 60",
                 "cw 90", "forward 100", "cw 90", "forward 60", "cw 90", "land")), "comandos do SDK na ordem");
     }
 }

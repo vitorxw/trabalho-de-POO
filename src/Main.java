@@ -1,3 +1,4 @@
+import java.nio.file.Paths;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Scanner;
@@ -30,8 +31,8 @@ public class Main {
         } catch (IllegalArgumentException e) {
             relatorio.registrar("Validacao", "-", "RECUSADA: " + e.getMessage());
         } finally {
-            if (drone instanceof DroneTello tello) tello.close();
-            relatorio.salvar(Path.of("relatorio_" + System.currentTimeMillis() + ".csv"));
+            if (drone instanceof DroneTello) ((DroneTello) drone).close();
+            relatorio.salvar(Paths.get("relatorio_" + System.currentTimeMillis() + ".csv"));
         }
     }
 

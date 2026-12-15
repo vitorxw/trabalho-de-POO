@@ -1,3 +1,4 @@
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -5,7 +6,7 @@ public class Missao {
     public static final int BATERIA_MINIMA = 30;
     private final List<AcaoDeVoo> acoes;
 
-    private Missao(List<AcaoDeVoo> acoes) { this.acoes = List.copyOf(acoes); }
+    private Missao(List<AcaoDeVoo> acoes) { this.acoes = Collections.unmodifiableList(new ArrayList<>(acoes)); }
 
     public static Missao retangulo(int comprimento, int largura, int maximo) {
         validar("comprimento", comprimento, maximo);
