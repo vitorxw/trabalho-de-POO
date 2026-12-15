@@ -4,6 +4,8 @@ Atividade prática final de Programação Orientada a Objetos, em Java. O progra
 
 Dupla: [nome 1] e [nome 2]
 
+Vídeo da apresentação: pasta video, arquivo Missao-Tello-3D-voz-do-Vitor.mp4
+
 ## Como executar
 
 Requer JDK 17 ou mais novo.
