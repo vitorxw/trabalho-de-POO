@@ -1,0 +1,7 @@
+video/
+exemplos/
+out/
+site/codigo/
+*.md
+*.pdf
+.git/

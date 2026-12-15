@@ -1,0 +1,8 @@
+{
+  "name": "missao-tello-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Front end do site Missão Tello 3D",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "esbuild": "^0.28.2", "three": "0.160.0" }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="motor" content="navegador">
+<title>Missão Tello 3D</title>
+<meta name="description" content="Simulador em 3D da missão de inspeção com o drone Tello, trabalho de Programação Orientada a Objetos em Java.">
+<meta name="claude:search" content="Simulador em 3D de uma missão de inspeção com o drone Tello, feito para um trabalho de Programação Orientada a Objetos em Java. Mostra os comandos pedidos pelo professor com o código Java de cada um, um terminal de entrada para colar e executar, o drone voando em 3D com a rota e a área percorrida, o terminal de saída e o resultado de cada teste.">
+<style>
+:root{color-scheme:light;--bg:#eef4f8;--paper:#fff;--ink:#102a43;--mute:#5a7088;--line:#d3e0ec;--acc:#0b8fb5;--acc-d:#096f8e;--acc-s:#e3f4fa;--ok:#0f7a58;--ok-s:#e3f6ee;--warn:#a85f00;--warn-s:#fff4e0;--bad:#c0322b;--bad-s:#fdeceb;--term:#0e1d2b;--term2:#0a1622;--tline:#1d3347;--mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+code{font:.8em var(--mono);background:#eef3f8;border-radius:5px;padding:1px 5px}
+
+/* topo */
+.barra{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:linear-gradient(120deg,#0c2740 0%,#0f4a6b 60%,#0b7aa0 100%);color:#fff}
+.marca{display:flex;align-items:center;gap:12px;min-width:0}
+.marca svg{flex:none}
+.marca h1{margin:0;font-size:1.12rem;font-weight:650;letter-spacing:.01em;white-space:nowrap}
+.marca p{margin:0;font-size:.78rem;color:#bcd8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;font-size:.82rem;background:rgba(255,255,255,.09);white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:#ffb4ab}
+.chip[data-on="1"] i{background:#43e0a6;box-shadow:0 0 0 3px rgba(67,224,166,.25)}
+
+/* estrutura */
+.app{display:grid;grid-template-columns:minmax(360px,470px) minmax(0,1fr);height:calc(100vh - 58px);min-height:680px}
+.lado{background:var(--paper);border-right:1px solid var(--line);overflow:auto;min-height:0;overscroll-behavior:contain}
+.palco{display:grid;grid-template-rows:minmax(300px,1fr) 262px auto;min-width:0;min-height:0}
+
+/* barra esquerda */
+.lado-topo{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px 16px 10px}
+.lado-topo h2{margin:0;font-size:1.02rem}
+.lado-topo p{margin:2px 0 10px;color:var(--mute);font-size:.84rem}
+.atalhos{display:flex;gap:6px;flex-wrap:wrap}
+.atalhos a{font-size:.8rem;text-decoration:none;color:var(--acc-d);background:var(--acc-s);border-radius:999px;padding:3px 11px;font-weight:600}
+.atalhos a:hover{background:#cfeaf5}
+.secao{padding:6px 16px 4px}
+.secao>h3{margin:14px 0 2px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-d)}
+.secao>p{margin:0 0 6px;color:var(--mute);font-size:.84rem}
+.cartao{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;margin:10px 0 12px;background:#fff;scroll-margin-top:120px;transition:border-color .2s,box-shadow .2s}
+.cartao[data-ativo="1"]{border-color:#7cc7e0;box-shadow:0 0 0 3px rgba(11,143,181,.12)}
+.cartao h4{margin:0;font-size:.97rem;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag{font:600 .72rem var(--mono);color:var(--acc-d);background:var(--acc-s);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.sdk{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 2px;font-size:.8rem;color:var(--mute)}
+.sdk b{font:600 .78rem var(--mono);color:var(--ink);background:#f1f5f9;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.cartao>p{margin:6px 0 8px;color:var(--mute);font-size:.85rem}
+.esperado{font-size:.8rem;color:var(--ok);background:var(--ok-s);border-radius:8px;padding:5px 9px;margin:0 0 8px}
+.aviso{font-size:.8rem;color:var(--warn);background:var(--warn-s);border:1px solid #f1d9a8;border-radius:8px;padding:6px 9px;margin:0 0 8px}
+details.codigo{margin:0 0 8px}
+details.codigo>summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--ink);list-style:none;display:flex;align-items:center;gap:6px;padding:2px 0}
+details.codigo>summary::-webkit-details-marker{display:none}
+details.codigo>summary::before{content:"";width:0;height:0;border-left:5px solid var(--mute);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+details.codigo[open]>summary::before{transform:rotate(90deg)}
+.arquivo{margin-top:6px;border:1px solid #1f3448;border-radius:9px;overflow:hidden;background:#0f1f2e}
+.arquivo-nome{display:flex;justify-content:space-between;align-items:center;font:600 .72rem var(--mono);color:#9fc6dd;background:#0a1622;padding:5px 10px;border-bottom:1px solid #1f3448}
+.arquivo pre{margin:0;padding:9px 11px;overflow-x:auto;font:.74rem/1.55 var(--mono);color:#d6e8f4;white-space:pre;tab-size:4}
+.j-kw{color:#ff9fb4}.j-tipo{color:#7fe0ff}.j-str{color:#ffd37a}.j-num{color:#c4a7ff}.j-com{color:#6f8da4;font-style:italic}.j-ann{color:#9ee6b5}
+.rot{font-size:.78rem;color:var(--mute);margin:8px 0 4px;font-weight:600}
+.comando{margin:0 0 8px;background:#f4f8fb;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:.78rem/1.5 var(--mono);overflow-x:auto;white-space:pre}
+.acoes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:.83rem;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--acc-s);border-color:#9fd3e6}
+.btn.prim{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.prim:hover{background:var(--acc-d);border-color:var(--acc-d)}
+.btn.copiado{background:#dff5ec;border-color:#98d8bd;color:var(--ok)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.mais{margin:10px 16px 26px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafcfe}
+.mais summary{cursor:pointer;font-weight:600;font-size:.9rem}
+.mais .sub{margin:8px 0;color:var(--mute);font-size:.84rem}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;margin-top:8px}
+.form label{font-size:.78rem;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.form input,.form select,.mais input[type=url]{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink)}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+
+/* cena 3D */
+.vista{position:relative;background:#e6f1f8;overflow:hidden;min-height:0}
+.tela{position:absolute;inset:0}
+.vista canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none}
+.sem3d{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);font-size:.92rem}
+.hud{position:absolute;z-index:3;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(16,42,67,.1);border-radius:14px;box-shadow:0 6px 22px rgba(16,42,67,.12)}
+.hud small{display:block;color:var(--mute);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase}
+.hud-estado{left:12px;top:12px;padding:10px 12px;min-width:210px}
+.hud-estado .lin{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pil{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:600;font-size:.84rem;background:#e6edf3;white-space:nowrap}
+.pil[data-tom="voo"],.pil[data-tom="bom"]{background:#d9f3e8;color:var(--ok)}
+.pil[data-tom="ruim"]{background:var(--bad-s);color:var(--bad)}
+.bat{height:6px;border-radius:4px;background:#dce7f0;margin-top:8px;overflow:hidden}
+.bat i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.bat i[data-baixa="1"]{background:var(--bad)}
+.hud-estado .sub{display:flex;justify-content:space-between;margin-top:6px;font-size:.82rem;color:var(--mute)}
+.hud-estado .sub b{font:600 .82rem var(--mono);color:var(--ink)}
+.hud-cam{right:12px;top:12px;padding:4px;display:flex;gap:2px}
+.hud-cam button{border:0;background:transparent;border-radius:10px;padding:6px 11px;font-size:.84rem;color:var(--mute)}
+.hud-cam button[aria-pressed="true"]{background:var(--acc);color:#fff;font-weight:600}
+.hud-med{left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px}
+.hud-med div{padding:2px 12px;border-left:1px solid rgba(16,42,67,.1)}
+.hud-med div:first-child{border-left:0}
+.hud-med strong{display:block;font:650 1.05rem var(--mono);margin-top:1px}
+.hud-med .area strong{color:#0a7d68}
+.aviso3d{position:absolute;z-index:4;left:50%;top:18px;transform:translate(-50%,-12px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;font-weight:650;font-size:1rem;box-shadow:0 10px 30px rgba(16,42,67,.18);transition:opacity .35s,transform .35s;white-space:nowrap;background:#fff}
+.aviso3d[data-on="1"]{opacity:1;transform:translate(-50%,0)}
+.aviso3d .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.95rem;flex:none}
+.aviso3d[data-tom="ok"]{color:var(--ok)}.aviso3d[data-tom="ok"] .ic{background:var(--ok)}
+.aviso3d[data-tom="warn"]{color:var(--warn)}.aviso3d[data-tom="warn"] .ic{background:#d98a00}
+.aviso3d[data-tom="bad"]{color:var(--bad)}.aviso3d[data-tom="bad"] .ic{background:var(--bad)}
+
+/* terminais */
+.consoles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--term);border-top:1px solid var(--tline);min-height:0}
+.painel{display:flex;flex-direction:column;min-width:0;min-height:0;color:#d6e8f4}
+.painel+.painel{border-left:1px solid var(--tline)}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px 12px;background:var(--term2);border-bottom:1px solid var(--tline);font-size:.8rem;min-height:40px}
+.tbar b{font-weight:650;color:#9fc6dd;letter-spacing:.05em;font-size:.76rem}
+.tbar .esp{flex:1}
+.tbar label{display:flex;align-items:center;gap:6px;color:#9fc6dd}
+.tbar select{background:#13283b;border:1px solid #2a4660;border-radius:7px;padding:2px 6px;color:#d6e8f4}
+.tbtn{background:#13283b;border:1px solid #2a4660;color:#d6e8f4;padding:4px 10px;font-size:.78rem;border-radius:7px}
+.tbtn:hover{background:#1b3850}
+.tbtn:disabled{opacity:.45;cursor:not-allowed}
+.tbtn.copiado{border-color:#3fb987;color:#6fe3b0}
+.tbtn.exec{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650;padding:5px 14px}
+.tbtn.exec:hover{background:#0aa3cf}
+.entrada{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.prompt{padding:8px 14px 0;font:.78rem var(--mono);color:#6fe3b0;user-select:none}
+#entrada{flex:1;min-height:0;width:100%;resize:none;border:0;outline:0;background:transparent;color:#eaf4fb;padding:4px 14px 10px;font:.82rem/1.6 var(--mono);caret-color:#7fe0ff}
+#entrada::placeholder{color:#58748b}
+.entrada:focus-within{box-shadow:inset 0 0 0 2px rgba(127,224,255,.35)}
+.pe{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 14px;border-top:1px solid var(--tline);background:var(--term2)}
+.dica{flex:1;min-width:0;font-size:.78rem;color:#8fb0c6}
+.dica b{color:#7fe0ff;font-weight:600}
+#term{flex:1;overflow:auto;padding:10px 14px;font:.78rem/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;min-height:0}
+#term .l{display:block}
+#term .vazio{color:#6f8da4}
+#term .pergunta .v,#term .in{color:#7fe0ff}
+#term .ok{color:#6fe3b0}#term .err{color:#ff9d94}#term .dica{color:#ffd37a}#term .cmd{color:#6f8da4}#term .hora{color:#6f8da4}
+#term .r-ok{color:#6fe3b0}#term .r-av{color:#ffd37a}#term .r-er{color:#ff9d94}
+
+/* resultado */
+.resultado{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#fff;border-top:1px solid var(--line);min-height:68px}
+.resultado .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:1.2rem;font-weight:700;color:#fff;background:#b8c9d8}
+.resultado .txt{min-width:0;flex:1}
+.resultado h3{margin:0;font-size:1rem}
+.resultado p{margin:1px 0 0;color:var(--mute);font-size:.86rem}
+.selo{font-size:.78rem;font-weight:650;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.resultado[data-tom="ok"]{background:var(--ok-s)}.resultado[data-tom="ok"] .ic{background:var(--ok)}.resultado[data-tom="ok"] h3{color:var(--ok)}
+.resultado[data-tom="warn"]{background:var(--warn-s)}.resultado[data-tom="warn"] .ic{background:#d98a00}.resultado[data-tom="warn"] h3{color:var(--warn)}
+.resultado[data-tom="bad"]{background:var(--bad-s)}.resultado[data-tom="bad"] .ic{background:var(--bad)}.resultado[data-tom="bad"] h3{color:var(--bad)}
+.resultado[data-tom="run"] .ic{background:var(--acc);animation:pulso 1.2s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 7px rgba(11,143,181,.18)}}
+.selo[data-confere="sim"]{background:var(--ok);color:#fff}
+.selo[data-confere="nao"]{background:var(--bad);color:#fff}
+
+/* telas menores */
+@media (max-width:1180px){.consoles{grid-template-columns:1fr}.painel+.painel{border-left:0;border-top:1px solid var(--tline)}.palco{grid-template-rows:minmax(340px,52vh) auto auto}.entrada{min-height:150px}#term{min-height:220px;max-height:340px}}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+  .lado,.palco{min-width:0}
+  .palco{order:1;grid-template-rows:auto auto auto}
+  .lado{order:2;border-right:0;border-top:1px solid var(--line);overflow:visible}
+  .lado-topo{position:static}
+  .vista{display:flex;flex-direction:column}
+  .tela{position:relative;inset:auto;height:min(92vw,520px);min-height:320px}
+  .hud-med{position:static;margin:0;border-radius:0;border:0;border-top:1px solid var(--line);box-shadow:none;background:#fff;backdrop-filter:none}
+}
+@media (max-width:560px){
+  .marca p{display:none}.chip{font-size:.74rem;padding:3px 9px}
+  .hud-estado{left:8px;top:8px;min-width:200px;padding:7px 10px}
+  .hud-estado .sub{margin-top:3px;font-size:.76rem}.hud-estado .sub b{font-size:.76rem}
+  .pil{font-size:.76rem;padding:1px 8px}
+  .hud-cam{top:auto;bottom:8px;right:8px;left:8px;justify-content:space-between}
+  .hud-cam button{padding:5px 8px;font-size:.78rem}
+  .hud-med{grid-template-columns:1fr 1fr;row-gap:6px;padding:10px 6px}
+  .hud-med div:nth-child(3){border-left:0}
+  .hud-med strong{font-size:.95rem}
+  .aviso3d{font-size:.85rem;padding:8px 14px;top:auto;bottom:56px}
+  .resultado{flex-wrap:wrap;padding:12px 14px;gap:8px 12px}
+  .resultado .txt{flex:1 1 calc(100% - 56px)}
+  .resultado .selo{margin-left:52px}
+  .entrada{min-height:120px}
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="marca">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="rgba(255,255,255,.14)"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M12 12 28 28M28 12 12 28"/><circle cx="11" cy="11" r="4.2"/><circle cx="29" cy="11" r="4.2"/><circle cx="11" cy="29" r="4.2"/><circle cx="29" cy="29" r="4.2"/></g><rect x="16" y="16.5" width="8" height="7" rx="2.2" fill="#43d0f2"/></svg>
+    <div><h1>Missão Tello 3D</h1><p>Programação Orientada a Objetos · Vitor Brito Carvalho</p></div>
+  </div>
+  <span class="chip" id="chip-motor" data-on="0"><i></i><span id="txt-motor">Motor no navegador</span></span>
+</header>
+
+<div class="app">
+
+<aside class="lado" aria-label="Comandos do professor">
+  <div class="lado-topo">
+    <h2>Comandos pedidos pelo professor</h2>
+    <p>Cada item mostra o código Java do trabalho e o comando para copiar, colar na entrada ou executar.</p>
+    <nav class="atalhos" id="atalhos"></nav>
+  </div>
+  <div id="lista"></div>
+
+  <details class="mais">
+    <summary>Montar um teste novo</summary>
+    <div class="form">
+      <label>Modo
+        <select id="f-modo"><option value="1">1 · simulado</option><option value="2">2 · Tello (simulado aqui)</option></select>
+      </label>
+      <label id="f-bat-l">Bateria (%)<input id="f-bat" type="number" value="80"></label>
+      <label id="f-falha-l">Avanço sem resposta<input id="f-falha" type="number" value="0"></label>
+      <label id="f-max-l" hidden>Lado máximo (cm)<input id="f-max" type="number" value="150"></label>
+      <label>Comprimento (cm)<input id="f-comp" type="number" value="100"></label>
+      <label>Largura (cm)<input id="f-larg" type="number" value="60"></label>
+      <label>Confirmar decolagem
+        <select id="f-conf"><option value="s">s · sim</option><option value="n">n · não</option></select>
+      </label>
+    </div>
+    <div class="linha"><button class="btn prim" id="gerar" type="button">Gerar e executar</button></div>
+  </details>
+
+  <details class="mais">
+    <summary>Back end em Java</summary>
+    <p class="sub" id="srv-texto">Com o ServidorTello ligado, cada missão roda nas classes Java do trabalho e a página só desenha o voo. No site publicado na Vercel ele já vem ligado. No computador, rode <code>java -cp out ServidorTello.java</code> e abra <code>http://localhost:8080</code>.</p>
+    <input id="srv-url" type="url" placeholder="http://localhost:8080" aria-label="Endereço do servidor">
+    <div class="linha"><button class="btn" id="srv-testar" type="button">Testar conexão</button><span id="srv-msg" class="sub" style="margin:0"></span></div>
+  </details>
+</aside>
+
+<section class="palco" aria-label="Execução">
+  <div class="vista" id="vista">
+    <div class="tela">
+      <canvas id="cv" aria-label="Cena 3D do voo do drone" tabindex="0"></canvas>
+      <div class="hud hud-estado">
+        <div class="lin"><small>Estado</small><span class="pil" id="estado" data-tom="neutro">No solo</span></div>
+        <div class="bat" aria-hidden="true"><i id="bat-barra"></i></div>
+        <div class="sub"><span>Bateria</span><b id="m-bat">sem leitura</b></div>
+        <div class="sub"><span>Comando</span><b id="m-etapa">0 de 0</b></div>
+      </div>
+      <div class="hud hud-cam" role="group" aria-label="Câmera">
+        <button type="button" data-cam="orbita" aria-pressed="true">Visão geral</button>
+        <button type="button" data-cam="topo" aria-pressed="false">De cima</button>
+        <button type="button" data-cam="lado" aria-pressed="false">De lado</button>
+        <button type="button" data-cam="seguir" aria-pressed="false">Seguir</button>
+      </div>
+      <div class="aviso3d" id="aviso3d" data-on="0" role="status"><span class="ic" id="aviso3d-ic">✓</span><span id="aviso3d-txt"></span></div>
+    </div>
+    <div class="hud hud-med">
+      <div><small>Distância percorrida</small><strong id="m-dist">0 cm</strong></div>
+      <div class="area"><small>Área delimitada</small><strong id="m-area">0 cm²</strong></div>
+      <div><small>Altura</small><strong id="m-alt">0 cm</strong></div>
+      <div><small>Direção</small><strong id="m-dir">0°</strong></div>
+    </div>
+  </div>
+
+  <div class="consoles">
+    <div class="painel">
+      <div class="tbar">
+        <b>TERMINAL DE ENTRADA</b>
+        <span class="esp"></span>
+        <label>Velocidade
+          <select id="velocidade"><option value="0.5">Lenta</option><option value="1" selected>Normal</option><option value="2">Rápida</option><option value="0">Instantânea</option></select>
+        </label>
+      </div>
+      <div class="entrada">
+        <div class="prompt" aria-hidden="true">PS C:\trabalho-de-POO&gt;</div>
+        <textarea id="entrada" spellcheck="false" autocomplete="off" aria-label="Terminal de entrada: cole o comando aqui" placeholder='Cole aqui um comando da lista, por exemplo:
+"1","80","0","100","60","s" | java -cp out Main'></textarea>
+      </div>
+      <div class="pe">
+        <div class="dica" id="dica" aria-live="polite">Cole um comando e aperte Executar.</div>
+        <button class="tbtn" id="limpar" type="button">Limpar</button>
+        <button class="tbtn exec" id="executar" type="button" title="Ctrl + Enter">▶ Executar</button>
+      </div>
+    </div>
+    <div class="painel">
+      <div class="tbar">
+        <b>TERMINAL DE SAÍDA</b>
+        <span class="esp"></span>
+        <label><input type="checkbox" id="ver-cmds" checked> Comandos do drone</label>
+        <button class="tbtn" id="parar" type="button" disabled>Parar</button>
+        <button class="tbtn" id="copiar-rel" type="button" disabled>Copiar relatório</button>
+      </div>
+      <div id="term" role="log" aria-live="polite"><span class="l vazio">A saída do programa aparece aqui, como no PowerShell.</span></div>
+    </div>
+  </div>
+
+  <div class="resultado" id="resultado" data-tom="espera" role="status" aria-live="polite">
+    <div class="ic" id="res-ic">…</div>
+    <div class="txt"><h3 id="res-titulo">Aguardando um comando</h3><p id="res-texto">Escolha um comando na lista da esquerda ou cole o seu no terminal de entrada.</p></div>
+    <span class="selo" id="res-selo" hidden></span>
+  </div>
+</section>
+
+</div>
+
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

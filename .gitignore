@@ -1,3 +1,6 @@
 out/
 *.class
 relatorio_*.csv
+node_modules/
+site/codigo/dist/
+site/codigo/src/codigos.json
