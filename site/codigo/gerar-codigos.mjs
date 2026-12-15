@@ -14,7 +14,7 @@ function metodo(f, assinatura) {
   const i = linhas.findIndex(l => l.includes(assinatura));
   if (i < 0) throw new Error(`não achei "${assinatura}" em ${f}`);
   let ini = i;
-  while (ini > 0 && /^\s*(\/\*\*|\*|@)/.test(linhas[ini - 1])) ini--;
+  while (ini > 0 && /^\s*(\/\*\*|\*\s|\*\/|@\w+\s*$)/.test(linhas[ini - 1])) ini--;
   let nivel = 0, fim = i, abriu = false;
   for (let k = i; k < linhas.length; k++) {
     for (const c of linhas[k]) { if (c === '{') { nivel++; abriu = true; } else if (c === '}') nivel--; }

@@ -6,6 +6,10 @@ Autor: Vitor Brito Carvalho
 
 Vídeo da apresentação: pasta video, arquivo Missao-Tello-3D-voz-do-Vitor.mp4
 
+Site para testar a missão em 3D: https://trabalho-de-poo.vercel.app
+
+Documento completo do trabalho, com o passo a passo, o código de referência, todo o código Java e os testes: arquivo Documento completo do trabalho.pdf
+
 ## Como executar
 
 Requer JDK 17 ou mais novo.
@@ -51,10 +55,16 @@ A comunicação UDP foi baseada no projeto jTello: GNAMINGO. jTello, arquivo JTe
 
 Adaptações em DroneTello: implementa a interface Drone, confere a resposta ok, usa limite de tempo de 15 segundos, descarta respostas atrasadas e permite configurar endereço e portas para testar sem drone.
 
+## Site Missão Tello 3D
+
+O site https://trabalho-de-poo.vercel.app mostra na esquerda os comandos pedidos pelo professor, cada um com o código Java do trabalho e o comando para copiar. Na direita ficam o drone em 3D, o terminal de entrada, o terminal de saída e o resultado de cada execução, que diz se o teste foi aprovado.
+
+O back end é o arquivo site/ServidorTello.java, que usa as classes da pasta src. A Vercel publica o site a cada envio para a branch main, usando o Dockerfile da raiz. Detalhes em site/LEIA-ME.md.
+
 ## Limitações
 
 - As respostas do Tello não identificam o comando. Depois de um tempo esgotado, uma resposta atrasada pode ser confundida com a de outro comando.
 - O programa não usa o comando emergency do SDK.
 - O enunciado cita o SDK 1.3 e foi usado o manual 2.0.
 
-Apoio de IA: o código, os testes e a documentação foram produzidos com apoio do Claude, assistente de IA da Anthropic.
+Apoio de IA: o código, os testes, o site e a documentação foram produzidos com apoio do Claude, assistente de IA da Anthropic.

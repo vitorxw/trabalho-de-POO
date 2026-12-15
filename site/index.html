@@ -4005,12 +4005,9 @@ private void exigirOk(String comando) throws FalhaDroneException {
         if (valor >= 0 && valor <= 100) return valor;
     } catch (NumberFormatException e) { /* tratado abaixo */ }
     throw new FalhaDroneException("bateria inv\xE1lida: " + r);
-}`},{arquivo:"DroneSimulado.java",codigo:`@Override public void conectar() { conectado = true; }
-@Override public int consultarBateria() throws FalhaDroneException { exigir(conectado, "n\xE3o conectado"); return bateria; }`}],decolar:[{arquivo:"Decolar.java",codigo:`public class Decolar extends AcaoDeVoo {
+}`},{arquivo:"DroneSimulado.java",codigo:'@Override public int consultarBateria() throws FalhaDroneException { exigir(conectado, "n\xE3o conectado"); return bateria; }'}],decolar:[{arquivo:"Decolar.java",codigo:`public class Decolar extends AcaoDeVoo {
     @Override public void executar(Drone d) throws FalhaDroneException { d.decolar(); }
-}`},{arquivo:"DroneTello.java",codigo:'@Override public void decolar() throws FalhaDroneException { exigirOk("takeoff"); }'},{arquivo:"DroneSimulado.java",codigo:`@Override public void conectar() { conectado = true; }
-@Override public int consultarBateria() throws FalhaDroneException { exigir(conectado, "n\xE3o conectado"); return bateria; }
-@Override public void decolar() throws FalhaDroneException {
+}`},{arquivo:"DroneTello.java",codigo:'@Override public void decolar() throws FalhaDroneException { exigirOk("takeoff"); }'},{arquivo:"DroneSimulado.java",codigo:`@Override public void decolar() throws FalhaDroneException {
     exigir(conectado && !voando, "n\xE3o \xE9 poss\xEDvel decolar");
     voando = true;
 }`}],avancar:[{arquivo:"Avancar.java",codigo:`public class Avancar extends AcaoDeVoo {
@@ -4021,8 +4018,7 @@ private void exigirOk(String comando) throws FalhaDroneException {
     }
     @Override public void executar(Drone d) throws FalhaDroneException { d.avancar(cm); }
     @Override public String parametro() { return cm + " cm"; }
-}`},{arquivo:"DroneTello.java",codigo:`@Override public void decolar() throws FalhaDroneException { exigirOk("takeoff"); }
-@Override public void avancar(int cm) throws FalhaDroneException { exigirOk("forward " + cm); }`},{arquivo:"DroneSimulado.java",codigo:`@Override public void avancar(int cm) throws FalhaDroneException {
+}`},{arquivo:"DroneTello.java",codigo:'@Override public void avancar(int cm) throws FalhaDroneException { exigirOk("forward " + cm); }'},{arquivo:"DroneSimulado.java",codigo:`@Override public void avancar(int cm) throws FalhaDroneException {
     exigir(voando, "drone no solo");
     if (++avancos == avancoSemResposta) throw new FalhaComunicacaoException("sem resposta (simulada)");
     x += cm * Math.cos(Math.toRadians(orientacao));
@@ -4036,17 +4032,12 @@ private void exigirOk(String comando) throws FalhaDroneException {
     }
     @Override public void executar(Drone d) throws FalhaDroneException { d.girarDireita(graus); }
     @Override public String parametro() { return graus + " graus"; }
-}`},{arquivo:"DroneTello.java",codigo:`@Override public void decolar() throws FalhaDroneException { exigirOk("takeoff"); }
-@Override public void avancar(int cm) throws FalhaDroneException { exigirOk("forward " + cm); }
-@Override public void girarDireita(int graus) throws FalhaDroneException { exigirOk("cw " + graus); }`},{arquivo:"DroneSimulado.java",codigo:`@Override public void girarDireita(int graus) throws FalhaDroneException {
+}`},{arquivo:"DroneTello.java",codigo:'@Override public void girarDireita(int graus) throws FalhaDroneException { exigirOk("cw " + graus); }'},{arquivo:"DroneSimulado.java",codigo:`@Override public void girarDireita(int graus) throws FalhaDroneException {
     exigir(voando, "drone no solo");
     orientacao = (orientacao + graus) % 360;
 }`}],pousar:[{arquivo:"Pousar.java",codigo:`public class Pousar extends AcaoDeVoo {
     @Override public void executar(Drone d) throws FalhaDroneException { d.pousar(); }
-}`},{arquivo:"DroneTello.java",codigo:`@Override public void decolar() throws FalhaDroneException { exigirOk("takeoff"); }
-@Override public void avancar(int cm) throws FalhaDroneException { exigirOk("forward " + cm); }
-@Override public void girarDireita(int graus) throws FalhaDroneException { exigirOk("cw " + graus); }
-@Override public void pousar() throws FalhaDroneException { exigirOk("land"); }`},{arquivo:"DroneSimulado.java",codigo:`@Override public void pousar() throws FalhaDroneException {
+}`},{arquivo:"DroneTello.java",codigo:'@Override public void pousar() throws FalhaDroneException { exigirOk("land"); }'},{arquivo:"DroneSimulado.java",codigo:`@Override public void pousar() throws FalhaDroneException {
     exigir(voando, "drone j\xE1 est\xE1 no solo");
     voando = false;
 }`}],udp:[{arquivo:"DroneTello.java",codigo:`private String enviar(String comando) throws FalhaDroneException {
