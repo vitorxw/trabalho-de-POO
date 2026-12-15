@@ -2,7 +2,7 @@
 
 Atividade prática final de Programação Orientada a Objetos, em Java. O programa conduz um drone Tello por um retângulo informado pelo operador, valida os movimentos e grava um relatório em CSV. A mesma missão roda no modo simulado e no modo real.
 
-Dupla: [nome 1] e [nome 2]
+Autor: Vitor Brito Carvalho
 
 Vídeo da apresentação: pasta video, arquivo Missao-Tello-3D-voz-do-Vitor.mp4
 
