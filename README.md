@@ -4,6 +4,8 @@ Trabalho final de Programação Orientada a Objetos. Autor: Vitor Brito Carvalho
 
 Programa em Java que monta uma missão em forma de retângulo, valida as medidas, executa o percurso com um drone simulado ou com o Tello real e grava um relatório. É um projeto Maven, que abre direto no NetBeans.
 
+Vídeo de apresentação: [video/Video do trabalho.mp4](video/Video%20do%20trabalho.mp4)
+
 ## O que precisa
 
 - Java JDK 8 ou mais novo. O código usa só recursos que existem desde o Java 8.
