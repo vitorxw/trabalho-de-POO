@@ -1,0 +1,8 @@
+﻿horario;acao;parametro;resultado;duracao_s
+2026-12-15 22:17:44;Conectar;-;OK;0,0
+2026-12-15 22:17:44;ConsultarBateria;-;80%;0,0
+2026-12-15 22:17:44;Decolar;-;OK;0,0
+2026-12-15 22:17:44;Avancar;100 cm;OK;0,0
+2026-12-15 22:17:44;GirarDireita;90 graus;OK;0,0
+2026-12-15 22:17:44;Avancar;60 cm;NAO CONFIRMADA: sem resposta (simulada);0,0
+2026-12-15 22:17:44;PousoDeEmergencia;-;CONFIRMADO;0,0

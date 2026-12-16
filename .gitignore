@@ -1,6 +1,7 @@
+target/
 out/
+relatorios/
+nbproject/private/
 *.class
-relatorio_*.csv
-node_modules/
-site/codigo/dist/
-site/codigo/src/codigos.json
+.DS_Store
+Thumbs.db

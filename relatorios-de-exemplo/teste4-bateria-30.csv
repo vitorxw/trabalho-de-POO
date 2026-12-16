@@ -1,0 +1,13 @@
+﻿horario;acao;parametro;resultado;duracao_s
+2026-12-15 22:17:43;Conectar;-;OK;0,0
+2026-12-15 22:17:43;ConsultarBateria;-;30%;0,0
+2026-12-15 22:17:43;Decolar;-;OK;0,0
+2026-12-15 22:17:43;Avancar;100 cm;OK;0,0
+2026-12-15 22:17:43;GirarDireita;90 graus;OK;0,0
+2026-12-15 22:17:43;Avancar;60 cm;OK;0,0
+2026-12-15 22:17:43;GirarDireita;90 graus;OK;0,0
+2026-12-15 22:17:43;Avancar;100 cm;OK;0,0
+2026-12-15 22:17:43;GirarDireita;90 graus;OK;0,0
+2026-12-15 22:17:43;Avancar;60 cm;OK;0,0
+2026-12-15 22:17:43;GirarDireita;90 graus;OK;0,0
+2026-12-15 22:17:43;Pousar;-;OK;0,0

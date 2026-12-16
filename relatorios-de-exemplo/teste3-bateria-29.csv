@@ -1,0 +1,4 @@
+﻿horario;acao;parametro;resultado;duracao_s
+2026-12-15 22:17:42;Conectar;-;OK;0,0
+2026-12-15 22:17:42;ConsultarBateria;-;29%;0,0
+2026-12-15 22:17:42;Missao;-;RECUSADA: bateria 29% abaixo de 30%;-
